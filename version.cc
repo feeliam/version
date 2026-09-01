@@ -34,14 +34,16 @@ Version::Version()
       patch_version_(PRODUCT_STRINGIFY(PRODUCT_VERSION_PATCH)),
       base_version_(PRODUCT_BASE_VERSION),
       commit_time_(PRODUCT_COMMIT_TIME),
-      commit_id_(PRODUCT_COMMIT_ID) {}
+      commit_id_(PRODUCT_COMMIT_ID),
+      md5_(Md5::CurrentExecutableMd5()) {}
 
 std::string Version::BuildText() const {
   std::ostringstream output;
   output << "version      : " << version_ << '\n'
         //  << "base        : " << base_version_ << '\n'
          << "generated_at : " << commit_time_ << '\n'
-         << "commit       : " << commit_id_ << '\n';
+         << "commit       : " << commit_id_ << '\n'
+         << "md5          : " << md5_ << '\n';
   return output.str();
 }
 

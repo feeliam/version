@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <string>
@@ -49,6 +48,7 @@ class Version {
   std::string base_version_;
   std::string commit_time_;
   std::string commit_id_;
+  std::string md5_;
 };
 
 
